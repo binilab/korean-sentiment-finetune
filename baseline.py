@@ -2,8 +2,8 @@
 
 import argparse
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -18,6 +18,7 @@ def run(data_dir: Path = DATA_DIR, results_dir: Path = RESULTS_DIR, train_size: 
     # 띄어쓰기가 엉망인 리뷰가 많아서 단어보다 글자 단위가 낫다.
     model = make_pipeline(
         TfidfVectorizer(analyzer="char_wb", ngram_range=(1, 3), min_df=2, sublinear_tf=True),
+        # C는 따로 튜닝하지 않고 기본값(1.0)보다 규제를 조금 약하게만 줬다.
         LogisticRegression(max_iter=1000, C=2.0),
     )
     started = time.perf_counter()
