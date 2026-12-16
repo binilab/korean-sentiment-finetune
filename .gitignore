@@ -1,0 +1,9 @@
+# 데이터는 download_data.py로 받고, 학습한 모델(약 55MB)은 올리지 않는다.
+data/
+outputs/
+results/test_predictions.csv
+
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,21 @@
+[project]
+name = "korean-sentiment-finetune"
+version = "0.1.0"
+description = "KoELECTRA-small을 NSMC 영화 리뷰 감성 분류로 파인튜닝하고 TF-IDF 기준선과 비교"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "torch>=2.4",
+    "transformers>=4.46",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
