@@ -1,0 +1,72 @@
+{
+  "model": "monologg/koelectra-small-v3-discriminator",
+  "device": "cpu",
+  "threads": 2,
+  "params_millions": 14.1,
+  "train_count": 36000,
+  "settings": {
+    "epochs": 2,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "max_length": 64,
+    "seed": 42
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "valid": {
+        "accuracy": 0.8595,
+        "macro_f1": 0.8595,
+        "count": 4000,
+        "confusion": [
+          [
+            1751,
+            251
+          ],
+          [
+            311,
+            1687
+          ]
+        ]
+      },
+      "elapsed_seconds": 1098
+    },
+    {
+      "epoch": 2,
+      "valid": {
+        "accuracy": 0.869,
+        "macro_f1": 0.869,
+        "count": 4000,
+        "confusion": [
+          [
+            1744,
+            258
+          ],
+          [
+            266,
+            1732
+          ]
+        ]
+      },
+      "elapsed_seconds": 2128
+    }
+  ],
+  "best_epoch": 2,
+  "train_seconds": 2128,
+  "test": {
+    "accuracy": 0.8667,
+    "macro_f1": 0.8667,
+    "count": 49997,
+    "confusion": [
+      [
+        21572,
+        3254
+      ],
+      [
+        3412,
+        21759
+      ]
+    ]
+  },
+  "test_sentences_per_second": 150.0
+}

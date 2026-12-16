@@ -1,0 +1,35 @@
+{
+  "model": "TF-IDF(char 1~3gram) + LogisticRegression",
+  "train_count": 36000,
+  "train_seconds": 3.3,
+  "valid": {
+    "accuracy": 0.849,
+    "macro_f1": 0.849,
+    "count": 4000,
+    "confusion": [
+      [
+        1710,
+        292
+      ],
+      [
+        312,
+        1686
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.8498,
+    "macro_f1": 0.8498,
+    "count": 49997,
+    "confusion": [
+      [
+        21311,
+        3515
+      ],
+      [
+        3993,
+        21178
+      ]
+    ]
+  }
+}
