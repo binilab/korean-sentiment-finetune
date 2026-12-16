@@ -3,6 +3,7 @@
 train.py가 만든 results/test_predictions.csv를 읽어서 results/오답-분석.md를 쓴다.
 """
 
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -10,6 +11,8 @@ import pandas as pd
 from common import RESULTS_DIR, score
 
 LENGTH_BINS = [(1, 10), (11, 30), (31, 60), (61, 1000)]
+# 리뷰 원문에 욕설이 섞여 있어서 보고서에 옮길 때만 가린다.
+PROFANITY = re.compile(r"존나|졸라|씨발|시발|ㅅㅂ|개새끼|병신")
 
 
 def length_table(df: pd.DataFrame) -> list[str]:
@@ -28,7 +31,7 @@ def length_table(df: pd.DataFrame) -> list[str]:
 def example_table(rows: pd.DataFrame) -> list[str]:
     lines = ["| 리뷰 | 정답 | 긍정 확률 |", "| --- | --- | ---: |"]
     for row in rows.itertuples():
-        text = row.document.replace("|", "\\|")
+        text = PROFANITY.sub(lambda m: "\\*" * len(m.group()), row.document).replace("|", "\\|")
         lines.append(f"| {text} | {'긍정' if row.label else '부정'} | {row.prob_positive:.2f} |")
     return lines
 
