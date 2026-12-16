@@ -18,6 +18,8 @@ def length_table(df: pd.DataFrame) -> list[str]:
     for low, high in LENGTH_BINS:
         part = df[(lengths >= low) & (lengths <= high)]
         label = f"{low}자 이상" if high >= 1000 else f"{low}~{high}자"
+        if part.empty:
+            continue
         acc = (part["label"] == part["pred"]).mean()
         lines.append(f"| {label} | {len(part):,} | {acc:.1%} |")
     return lines
