@@ -6,8 +6,8 @@ Trainer를 쓰지 않고 학습 루프를 직접 작성했다. 에폭마다 검�
 
 import argparse
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 import pandas as pd
 import torch
@@ -34,14 +34,14 @@ def pick_device() -> torch.device:
 def make_loader(tokenizer, texts, labels, max_length: int, batch_size: int, shuffle: bool) -> DataLoader:
     # 배치마다 그 배치에서 가장 긴 문장 길이로만 패딩한다(전부 max_length로 채우는 것보다 빠름).
     def collate(batch):
-        batch_texts, batch_labels = zip(*batch)
+        batch_texts, batch_labels = zip(*batch, strict=True)
         encoded = tokenizer(
             list(batch_texts), truncation=True, max_length=max_length, padding=True, return_tensors="pt"
         )
         encoded["labels"] = torch.tensor(batch_labels)
         return encoded
 
-    pairs = list(zip(texts, labels))
+    pairs = list(zip(texts, labels, strict=True))
     generator = torch.Generator().manual_seed(SEED)
     return DataLoader(pairs, batch_size=batch_size, shuffle=shuffle, collate_fn=collate, generator=generator)
 
@@ -144,8 +144,13 @@ def train(
     results_dir.mkdir(parents=True, exist_ok=True)
     (results_dir / "finetune.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     pd.DataFrame(
-        {"id": test_df["id"], "document": test_df["document"], "label": test_df["label"],
-         "pred": test_preds, "prob_positive": [round(p, 4) for p in test_probs]}
+        {
+            "id": test_df["id"],
+            "document": test_df["document"],
+            "label": test_df["label"],
+            "pred": test_preds,
+            "prob_positive": [round(p, 4) for p in test_probs],
+        }
     ).to_csv(results_dir / "test_predictions.csv", index=False)
     return result
 
@@ -161,8 +166,13 @@ def main() -> None:
     parser.add_argument("--max-length", type=int, default=64)
     args = parser.parse_args()
     result = train(
-        model_name=args.model, model_label=args.model_label, train_size=args.train_size, epochs=args.epochs,
-        batch_size=args.batch_size, lr=args.lr, max_length=args.max_length,
+        model_name=args.model,
+        model_label=args.model_label,
+        train_size=args.train_size,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        lr=args.lr,
+        max_length=args.max_length,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

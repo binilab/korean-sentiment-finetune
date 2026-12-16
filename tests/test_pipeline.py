@@ -11,8 +11,12 @@ import train
 from common import load_nsmc, load_splits, score
 
 REVIEWS = [
-    ("최고의 영화 강력 추천", 1), ("배우 연기가 너무 좋았다", 1), ("또 보고 싶다 재밌어요", 1),
-    ("시간 아깝다 별로", 0), ("지루하고 재미없음", 0), ("돈 아까운 최악의 영화", 0),
+    ("최고의 영화 강력 추천", 1),
+    ("배우 연기가 너무 좋았다", 1),
+    ("또 보고 싶다 재밌어요", 1),
+    ("시간 아깝다 별로", 0),
+    ("지루하고 재미없음", 0),
+    ("돈 아까운 최악의 영화", 0),
 ]
 
 
@@ -34,8 +38,14 @@ def make_tiny_model(model_dir) -> None:
     vocab_file.write_text("\n".join(vocab) + "\n", encoding="utf-8")
     BertTokenizerFast(vocab_file=str(vocab_file), do_lower_case=False).save_pretrained(model_dir)
     config = ElectraConfig(
-        vocab_size=len(vocab), embedding_size=16, hidden_size=16, num_hidden_layers=1,
-        num_attention_heads=2, intermediate_size=32, max_position_embeddings=64, num_labels=2,
+        vocab_size=len(vocab),
+        embedding_size=16,
+        hidden_size=16,
+        num_hidden_layers=1,
+        num_attention_heads=2,
+        intermediate_size=32,
+        max_position_embeddings=64,
+        num_labels=2,
     )
     ElectraForSequenceClassification(config).save_pretrained(model_dir)
 
@@ -72,8 +82,13 @@ def test_train_and_analyze_with_tiny_model(tmp_path):
     results_dir = tmp_path / "results"
 
     result = train.train(
-        model_name=str(tmp_path / "tiny"), data_dir=tmp_path, results_dir=results_dir,
-        output_dir=tmp_path / "out", epochs=1, batch_size=4, log_every=1,
+        model_name=str(tmp_path / "tiny"),
+        data_dir=tmp_path,
+        results_dir=results_dir,
+        output_dir=tmp_path / "out",
+        epochs=1,
+        batch_size=4,
+        log_every=1,
     )
 
     assert result["best_epoch"] == 1

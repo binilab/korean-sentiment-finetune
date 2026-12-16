@@ -1,7 +1,7 @@
 """NSMC 데이터 읽기, 데이터 나누기, 채점에 같이 쓰는 함수."""
 
-from pathlib import Path
 import random
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -45,9 +45,7 @@ def load_splits(data_dir: Path = DATA_DIR, train_size: int | None = None, seed: 
     test = load_nsmc("test", data_dir)
     if train_size is not None and train_size < len(train):
         train = train.sample(n=train_size, random_state=seed)
-    train, valid = train_test_split(
-        train, test_size=0.1, random_state=seed, stratify=train["label"]
-    )
+    train, valid = train_test_split(train, test_size=0.1, random_state=seed, stratify=train["label"])
     return train.reset_index(drop=True), valid.reset_index(drop=True), test
 
 

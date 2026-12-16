@@ -14,5 +14,6 @@ jobs:
           python-version: "3.12"
       # CI에서는 GPU가 없으니 CPU용 PyTorch만 받는다.
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install "transformers>=4.46" "scikit-learn>=1.5" "pandas>=2.2" pytest
+      - run: pip install "transformers>=4.46" "scikit-learn>=1.5" "pandas>=2.2" pytest ruff
+      - run: ruff check .
       - run: pytest -q
