@@ -32,7 +32,9 @@ def run(data_dir: Path = DATA_DIR, results_dir: Path = RESULTS_DIR, train_size: 
         "test": score(test["label"], model.predict(test["document"])),
     }
     results_dir.mkdir(parents=True, exist_ok=True)
-    (results_dir / "baseline.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    # 파인튜닝과 같은 데이터 크기로도 비교하려고 크기별로 파일을 나눈다.
+    name = f"baseline_train{train_size}.json" if train_size else "baseline_full.json"
+    (results_dir / name).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     return result
 
 

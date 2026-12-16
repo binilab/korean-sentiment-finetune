@@ -63,7 +63,7 @@ def test_baseline_runs(tmp_path):
     write_nsmc(tmp_path, repeat=5)
     result = baseline.run(data_dir=tmp_path, results_dir=tmp_path / "results")
     assert result["test"]["count"] == len(REVIEWS) * 5 + 1
-    assert (tmp_path / "results" / "baseline.json").exists()
+    assert (tmp_path / "results" / "baseline_full.json").exists()
 
 
 def test_train_and_analyze_with_tiny_model(tmp_path):
